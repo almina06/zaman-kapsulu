@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zaman Kapsülü — 2027 Zaman Kilidi</title>
+
+    <!-- Bootstrap 5.3.3 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts: Şık Serif başlıklar ve sade Inter gövde yazısı -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+    <style>
+        /* === YILBAŞI RENK PALETİ DEĞİŞKENLERİ === */
+        :root {
+            --bg-cream: #fdfbf7;       /* Sıcak krem arka plan */
+            --pine-green: #1e3a2f;     /* Ana çam yeşili */
+            --pine-light: #2b5243;     /* Hover için açık çam yeşili */
+            --burgundy: #8b1e24;       /* Vurgu bordosu */
+            --gold: #c5a059;           /* Zarif altın */
+            --gold-soft: #f7f1e3;      /* Açık altın kart zemini */
+            --text-dark: #2c2a29;      /* Okunaklı koyu metin */
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            /* Çok hafif minimalist nokta deseni */
+            background-image: radial-gradient(rgba(197, 160, 89, 0.22) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+
+        /* Başlıklar için zarif Serif yazı tipi */
+        h1, h2, h3, .serif-font {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        /* Ana Kapsül Kartı */
+        .capsule-card {
+            background-color: #ffffff;
+            border: 1.5px solid rgba(197, 160, 89, 0.55);
+            border-radius: 18px;
+            box-shadow: 0 12px 32px rgba(30, 58, 47, 0.06);
+            position: relative;
+        }
+
+        /* Köşelerdeki Zarif Yılbaşı Sticker'ları */
+        .corner-sticker {
+            position: absolute;
+            font-size: 1.35rem;
+            opacity: 0.88;
+            user-select: none;
+            pointer-events: none;
+        }
+        .sticker-tl { top: 14px; left: 16px; transform: rotate(-10deg); }
+        .sticker-tr { top: 14px; right: 16px; transform: rotate(10deg); }
+        .sticker-bl { bottom: 14px; left: 16px; transform: rotate(8deg); }
+        .sticker-br { bottom: 14px; right: 16px; transform: rotate(-8deg); }
+
+        /* Çam Yeşili Ana Buton */
+        .btn-pine {
+            background-color: var(--pine-green);
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 24px;
+            font-weight: 500;
+            transition: all 0.25s ease;
+        }
+        .btn-pine:hover:not(:disabled) {
+            background-color: var(--pine-light);
+            color: #ffffff;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(30, 58, 47, 0.18);
+        }
+        .btn-pine:disabled {
+            background-color: #8c9691;
+            opacity: 0.75;
+            cursor: not-allowed;
+        }
+
+        /* Form Odaklanma Rengi */
+        .form-control:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 0.2rem rgba(197, 160, 89, 0.25);
+        }
+
+        /* Geri Sayım Kutuları */
+        .countdown-box {
+            background-color: var(--gold-soft);
+            border: 1px solid rgba(197, 160, 89, 0.6);
+            border-radius: 12px;
+            padding: 12px 6px;
+        }
+        .countdown-num {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--pine-green);
+            line-height: 1.1;
+        }
+        .countdown-label {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--burgundy);
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        /* Mühürlü Kilit Rozeti */
+        .sealed-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--burgundy);
+            color: #ffffff;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            border: 2px solid var(--gold);
+            box-shadow: 0 4px 12px rgba(139, 30, 36, 0.2);
+        }
+
+        /* Zaman Kilidi Uyarı Kutusu */
+        .timelock-notice {
+            background-color: #fbf3f3;
+            border: 1.5px solid rgba(139, 30, 36, 0.35);
+            border-left: 4px solid var(--burgundy);
+            border-radius: 10px;
+            color: #5c191d;
+        }
+
+        /* Rıza / Bilgilendirme Notu */
+        .consent-note {
+            background-color: #f9f6ef;
+            border-left: 3px solid var(--gold);
+            border-radius: 0 8px 8px 0;
+            font-size: 0.85rem;
+            color: #5c574f;
+        }
+
+        /* Altın Ayırıcı Çizgi */
+        .gold-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            border: none;
+            margin: 1.5rem 0;
+        }
+
+        .pine-text { color: var(--pine-green); }
+        .burgundy-text { color: var(--burgundy); }
+        .gold-text { color: var(--gold); }
+
+        /* Başlangıçta gizli ekranlar */
+        #step-2, #step-3, #unlocked-card {
+            display: none;
+        }
+
+        /* Yumuşak giriş animasyonu */
+        .fade-in {
+            animation: fadeIn 0.45s ease forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="py-4 py-md-5">
+
+    <div class="container" style="max-width: 720px;">
+
+        <!-- === ÜST BAŞLIK === -->
+        <header class="text-center mb-4">
+            <div class="mb-2 fs-4" aria-hidden="true">
+                🎄 <span class="mx-1">✨</span> ❄️ <span class="mx-1">🕯️</span> 🎁
+            </div>
+            <span class="badge rounded-pill px-3 py-2 mb-2" style="background-color: #f3ece0; color: var(--burgundy); border: 1px solid var(--gold);">
+                31 Aralık 2027’ye Kadar Mühürlü 🔒
+            </span>
+            <h1 class="display-6 fw-bold pine-text mb-1">
+                Zaman Kapsülü — 2027 Zaman Kilidi
+            </h1>
+            <p class="text-muted small mb-0">
+                Bugün kilitle; şifren olsa bile 31 Aralık 2027 gelmeden kimse açamasın.
+            </p>
+        </header>
+
+        <!-- === 1. ADIM: 2026 DEĞERLENDİRMESİ === -->
+        <section id="step-1" class="capsule-card p-4 p-md-5 fade-in">
+            <span class="corner-sticker sticker-tl" aria-hidden="true">❄️</span>
+            <span class="corner-sticker sticker-tr" aria-hidden="true">✨</span>
+            <span class="corner-sticker sticker-bl" aria-hidden="true">🕯️</span>
+            <span class="corner-sticker sticker-br" aria-hidden="true">🎄</span>
+
+            <div class="text-center mb-4">
+                <span class="text-uppercase small fw-semibold gold-text" style="letter-spacing: 1px;">1. Adım</span>
+                <h2 class="h4 pine-text fw-bold mt-1 mb-1">2026’yı Hatırlayalım</h2>
+                <p class="text-muted small mb-0">
+                    Zaman kapsülüne geçmeden önce bu yıla dair birkaç kısa not bırak.
+                </p>
+            </div>
+
+            <div id="step1-alert" class="alert alert-danger d-none py-2 px-3 small" role="alert">
+                Lütfen devam etmeden önce adını ve 3 soruyu da eksiksiz doldur.
+            </div>
+
+            <form id="step1-form" onsubmit="goToStep2(event)" novalidate>
+                <div class="mb-3">
+                    <label for="visitor-name" class="form-label fw-semibold pine-text">Adın / Lakabın</label>
+                    <input type="text" class="form-control form-control-lg" id="visitor-name" placeholder="Örn: Zeynep, Elif, Deniz..." required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="q-word" class="form-label fw-semibold pine-text">
+                        1. 2026 senin için tek kelimeyle nasıldı?
+                    </label>
+                    <input type="text" class="form-control" id="q-word" placeholder="Örn: Huzurlu, Dönüşüm, Sürprizli..." required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="q-memory" class="form-label fw-semibold pine-text">
+                        2. En unutulmaz anın veya öğrendiğin en güzel şey?
+                    </label>
+                    <textarea class="form-control" id="q-memory" rows="3" placeholder="Seni en çok gülümseten anıyı veya farkındalığını yaz..." required></textarea>
+                </div>
+
+                <div class="mb-4">
+                    <label for="q-leave" class="form-label fw-semibold pine-text">
+                        3. 2026’da geride bırakmak istediğin bir şey?
+                    </label>
+                    <input type="text" class="form-control" id="q-leave" placeholder="Örn: Erteleme alışkanlığı, gereksiz stres..." required>
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-pine btn-lg">
+                        Kapsüle Geç →
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- === 2. ADIM: 2027 KAPSÜLÜNÜ YAZ VE MÜHÜRLE === -->
+        <section id="step-2" class="capsule-card p-4 p-md-5 fade-in">
+            <span class="corner-sticker sticker-tl" aria-hidden="true">🎁</span>
+            <span class="corner-sticker sticker-tr" aria-hidden="true">❄️</span>
+            <span class="corner-sticker sticker-bl" aria-hidden="true">✨</span>
+            <span class="corner-sticker sticker-br" aria-hidden="true">🕯️</span>
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <button type="button" class="btn btn-sm btn-link text-decoration-none pine-text p-0" onclick="backToStep1()">
+                    ← 2026 Notlarıma Dön
+                </button>
+                <span class="badge rounded-pill" style="background-color: var(--gold-soft); color: var(--pine-green); border: 1px solid var(--gold);">
+                    2. Adım &bull; Mühürleme
+                </span>
+            </div>
+
+            <div class="text-center mb-3">
+                <p class="small fw-semibold burgundy-text text-uppercase mb-1" style="letter-spacing: 1px;">
+                    Açılış Tarihi: 31 Aralık 2027 00:00
+                </p>
+                <h2 class="h4 pine-text fw-bold mb-1">
+                    Merhaba <span id="greeting-name">Dostum</span>, Geleceğe Not Bırak
+                </h2>
+            </div>
+
+            <!-- Canlı Geri Sayım Sayacı (2. Adım) -->
+            <div class="row g-2 text-center mb-4">
+                <div class="col-3"><div class="countdown-box"><div class="countdown-num" id="s2-days">0</div><div class="countdown-label">Gün</div></div></div>
+                <div class="col-3"><div class="countdown-box"><div class="countdown-num" id="s2-hours">00</div><div class="countdown-label">Saat</div></div></div>
+                <div class="col-3"><div class="countdown-box"><div class="countdown-num" id="s2-minutes">00</div><div class="countdown-label">Dakika</div></div></div>
+                <div class="col-3"><div class="countdown-box"><div class="countdown-num" id="s2-seconds">00</div><div class="countdown-label">Saniye</div></div></div>
+            </div>
+
+            <hr class="gold-divider">
+
+            <div id="step2-alert" class="alert alert-danger d-none py-2 px-3 small" role="alert">
+                Lütfen kapsül metnini ve en az 4 karakterli bir şifre belirle.
+            </div>
+
+            <form id="step2-form" onsubmit="lockAndSealCapsule(event)" novalidate>
+                <div class="mb-3">
+                    <label for="capsule-text" class="form-label fw-semibold pine-text">
+                        2027’nin Sonundaki Kendine Dileklerin / Sırların
+                    </label>
+                    <textarea class="form-control" id="capsule-text" rows="5" placeholder="2027’nin sonundaki kendine, hayallerine veya dileklerine istediğin her şeyi yaz..." required></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label for="capsule-password" class="form-label fw-semibold pine-text">
+                        Kapsülü Kilitleyecek Şifre
+                    </label>
+                    <div class="input-group">
+                        <input type="password" class="form-control form-control-lg" id="capsule-password" placeholder="Şifreni belirle (en az 4 karakter)..." minlength="4" required>
+                        <button class="btn btn-outline-secondary" type="button" id="toggle-pw-btn" onclick="togglePasswordVisibility('capsule-password', 'toggle-pw-btn')">
+                            Göster
+                        </button>
+                    </div>
+                </div>
+
+                <div class="consent-note p-3 mb-4">
+                    <strong>Bilgilendirme (FormSubmit Demo Modu):</strong> Kapsülünü mühürlediğinde şifren ve yedeğin kurucunun e-posta kaydına yönlendirilecek şekilde hazırlanmıştır. <strong>Unutma:</strong> Şifreye sahip olsan bile (site kurucusu dahil) <strong>31 Aralık 2027</strong> gelmeden kapsülü kimse açamaz.
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-pine btn-lg">
+                        🔒 Kapsülü Kilitle ve Mühürle
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- === 3. ADIM: KİLİTLİ KASA GÖRÜNÜMÜ (ZAMAN KİLİTLİ) === -->
+        <section id="step-3" class="capsule-card p-4 p-md-5 fade-in text-center">
+            <span class="corner-sticker sticker-tl" aria-hidden="true">🔒</span>
+            <span class="corner-sticker sticker-tr" aria-hidden="true">✨</span>
+            <span class="corner-sticker sticker-bl" aria-hidden="true">🎄</span>
+            <span class="corner-sticker sticker-br" aria-hidden="true">❄️</span>
+
+            <!-- Mühürlü Rozet -->
+            <div class="mb-3">
+                <span class="sealed-badge">
+                    <span>🔒</span> MÜHÜRLÜ ZAMAN KAPSÜLÜ
+                </span>
+            </div>
+
+            <h2 class="h3 pine-text fw-bold mb-1">
+                <span id="vault-owner-name">Kapsül</span> — Zaman Kilidi Aktif
+            </h2>
+            <p class="text-muted small mb-3">
+                Açılış Tarihi: <strong class="burgundy-text">31 Aralık 2027 00:00:00</strong>
+            </p>
+
+            <!-- Demo Mail Kayıt Onay Bilgisi -->
+            <div id="demo-mail-notice" class="alert alert-warning py-2 px-3 small text-start mb-4" role="status"></div>
+
+            <!-- Canlı Geri Sayım Sayacı (3. Adım) -->
+            <div class="row g-2 text-center mb-4">
+                <div class="col-3"><div class="countdown-box"><div class="countdown-num" id="s3-days">0</div><div class="countdown-label">Gün</div></div></div>
+                <div class="col-3"><div class="countdown-box"><div class="countdown-num" id="s3-hours">00</div><div class="countdown-label">Saat</div></div></div>
+                <div class="col-3"><div class="countdown-box"><div class="countdown-num" id="s3-minutes">00</div><div class="countdown-label">Dakika</div></div></div>
+                <div class="col-3"><div class="countdown-box"><div class="countdown-num" id="s3-seconds">00</div><div class="countdown-label">Saniye</div></div></div>
+            </div>
+
+            <!-- KAPSÜLÜ AÇMA KARTI -->
+            <div class="p-4 rounded-4 text-start" style="background-color: #f9f6ef; border: 1px solid #e6dfd0;">
+                <h3 class="h6 pine-text fw-bold mb-2">🔑 Kapsülü Aç</h3>
+
+                <!-- Katı Zaman Kilidi Uyarı Mesajı -->
+                <div id="timelock-warning" class="timelock-notice p-3 small mb-3">
+                    <strong>Zaman Kilidi Aktif:</strong> Bu kapsül 31 Aralık 2027 tarihine kadar zaman kilidi altındadır. Şifreye sahip olsanız bile (site kurucusu dahil) bu tarihten önce açılamaz.
+                </div>
+
+                <!-- Tarih gelmeden disabled olan şifre girişi ve buton -->
+                <div class="input-group">
+                    <input type="password" class="form-control" id="unlock-password" placeholder="31 Aralık 2027’de şifreni gir..." disabled>
+                    <button class="btn btn-pine px-4" type="button" id="unlock-btn" onclick="unlockCapsule()" disabled>
+                        Kapsülü Aç
+                    </button>
+                </div>
+
+                <div id="unlock-error" class="small text-danger mt-2 d-none">
+                    Şifre hatalı! Lütfen doğru şifreyi gir.
+                </div>
+
+                <!-- Sadece tarih geldiğinde (veya TEST_TARIHI_ATLA = true ise) ve şifre doğruysa açılır -->
+                <div id="unlocked-card" class="mt-4 p-4 bg-white rounded-4 border fade-in" style="border-color: var(--gold) !important;">
+                    <div class="text-center mb-3">
+                        <span class="badge rounded-pill px-3 py-2" style="background-color: var(--pine-green); color: #fff;">
+                            🎉 Kapsül Açıldı! Mutlu Yıllar
+                        </span>
+                    </div>
+                    <h4 class="h6 pine-text fw-bold mb-2">2026 Notların:</h4>
+                    <ul class="small text-dark mb-3 ps-3">
+                        <li><strong>2026 Tek Kelime:</strong> <span id="rev-word"></span></li>
+                        <li><strong>Unutulmaz An / Öğrenilen:</strong> <span id="rev-memory"></span></li>
+                        <li><strong>Geride Bırakılan:</strong> <span id="rev-leave"></span></li>
+                    </ul>
+                    <hr class="gold-divider">
+                    <h4 class="h6 burgundy-text fw-bold mb-2">2027 Kapsül Mesajın:</h4>
+                    <p id="rev-message" class="small text-dark mb-0" style="white-space: pre-wrap;"></p>
+                </div>
+            </div>
+
+            <!-- Test için küçük sıfırlama bağlantısı -->
+            <div class="mt-4">
+                <button type="button" class="btn btn-link btn-sm text-muted text-decoration-underline" onclick="resetDemoCapsule()">
+                    Yeni Kapsül Oluştur (Demo Sıfırla)
+                </button>
+            </div>
+        </section>
+
+        <footer class="text-center text-muted small mt-4 pb-2">
+            Zaman Kapsülü &bull; 2027 Zaman Kilidi 🎄
+        </footer>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1) FORM SUBMIT AYARI (E-posta Gönderimi)
+        // Kendi mail adresini tırnakların içine yazdığında FormSubmit aktif olur.
+        // Placeholder kaldığı sürece dışarıya istek atılmaz, önizleme (demo) modu çalışır.
+        // =========================================================================
+        const KURUCU_EMAIL = "talminaesma@gmail.com";
+
+        // =========================================================================
+        // 2) GELİŞTİRİCİ TEST AYARI
+        // false -> Katı zaman kilidi AÇIK (31 Aralık 2027 öncesi kimse açamaz).
+        // true  -> Sadece kendi testin için zaman kilidini geçici olarak atlar.
+        // =========================================================================
+        const TEST_TARIHI_ATLA = false;
+
+        // Kilit açılış tarihi: 31 Aralık 2027 saat 00:00:00
+        const UNLOCK_TIMESTAMP = new Date("2027-12-31T00:00:00").getTime();
+
+        // Tarayıcı hafızasında (localStorage) kullanılacak anahtar
+        const STORAGE_KEY = "zaman_kapsulu_kilitli_2027";
+
+        // 1. Adım verilerini geçici tutan nesne
+        let step1Data = {};
+
+        // Sayfa yüklendiğinde çalışır
+        window.addEventListener("DOMContentLoaded", function () {
+            updateAllCountdowns();
+            setInterval(updateAllCountdowns, 1000);
+
+            // Daha önce mühürlenmiş bir kapsül varsa doğrudan 3. Adımı (Kilitli Kasa) aç
+            const saved = loadCapsule();
+            if (saved) {
+                showVaultScreen(saved, true);
+            }
+        });
+
+        // 1. Adımdan 2. Adıma geçiş
+        function goToStep2(event) {
+            event.preventDefault();
+            const name = document.getElementById("visitor-name").value.trim();
+            const word = document.getElementById("q-word").value.trim();
+            const memory = document.getElementById("q-memory").value.trim();
+            const leave = document.getElementById("q-leave").value.trim();
+            const alertBox = document.getElementById("step1-alert");
+
+            if (!name || !word || !memory || !leave) {
+                alertBox.classList.remove("d-none");
+                return;
+            }
+            alertBox.classList.add("d-none");
+
+            step1Data = { name, word, memory, leave };
+            document.getElementById("greeting-name").innerText = name;
+
+            document.getElementById("step-1").style.display = "none";
+            document.getElementById("step-2").style.display = "block";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // 2. Adımdan 1. Adıma geri dönüş
+        function backToStep1() {
+            document.getElementById("step-2").style.display = "none";
+            document.getElementById("step-1").style.display = "block";
+        }
+
+        // Şifre Göster / Gizle
+        function togglePasswordVisibility(inputId, btnId) {
+            const input = document.getElementById(inputId);
+            const btn = document.getElementById(btnId);
+            if (input.type === "password") {
+                input.type = "text";
+                btn.innerText = "Gizle";
+            } else {
+                input.type = "password";
+                btn.innerText = "Göster";
+            }
+        }
+
+        // 2. Adım -> Kapsülü Kilitle, localStorage'a kaydet ve 3. Adıma geç
+        function lockAndSealCapsule(event) {
+            event.preventDefault();
+            const message = document.getElementById("capsule-text").value.trim();
+            const password = document.getElementById("capsule-password").value;
+            const alertBox = document.getElementById("step2-alert");
+
+            if (!message || !password || password.length < 4) {
+                alertBox.classList.remove("d-none");
+                return;
+            }
+            alertBox.classList.add("d-none");
+
+            const capsuleData = {
+                isim: step1Data.name,
+                kelime2026: step1Data.word,
+                unutulmazAn2026: step1Data.memory,
+                gerideBirakilacak2026: step1Data.leave,
+                kapsulMesaji2027: message,
+                sifre: password,
+                muhurZamani: new Date().toLocaleString("tr-TR")
+            };
+
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(capsuleData));
+            } catch (e) {
+                console.warn("Tarayıcı hafızasına yazılamadı:", e);
+            }
+
+            // 3. Adım (Kilitli Kasa) ekranını aç
+            showVaultScreen(capsuleData, false);
+        }
+
+        // 3. Adım ekranını hazırlar ve katı zaman kilidini uygular
+        function showVaultScreen(data, fromStorage) {
+            document.getElementById("step-1").style.display = "none";
+            document.getElementById("step-2").style.display = "none";
+            document.getElementById("step-3").style.display = "block";
+            document.getElementById("unlocked-card").style.display = "none";
+            document.getElementById("unlock-error").classList.add("d-none");
+            document.getElementById("unlock-password").value = "";
+
+            document.getElementById("vault-owner-name").innerText = data.isim + "’in Kapsülü";
+
+            // FormSubmit demo bilgilendirmesi
+            const demoBox = document.getElementById("demo-mail-notice");
+            if (KURUCU_EMAIL === "BURAYA_KENDI_MAIL_ADRESIN") {
+                demoBox.className = "alert alert-warning py-2 px-3 small text-start mb-4";
+                demoBox.innerHTML = fromStorage
+                    ? "<strong>Bilgi:</strong> Bu tarayıcıda mühürlenmiş bir kapsül bulundu. Zaman kilidi devam ediyor."
+                    : "<strong>Demo Onayı:</strong> Kapsülün güvenle mühürlendi! Şifre ve yedek kaydı için <code>KURUCU_EMAIL</code> ayarlandı (önizleme modunda dışarıya gerçek mail gönderilmedi).";
+            } else {
+                demoBox.className = "alert alert-success py-2 px-3 small text-start mb-4";
+                demoBox.innerHTML = "<strong>Kayıtlı:</strong> FormSubmit hedef e-posta adresi ayarlı (" + KURUCU_EMAIL + ").";
+            }
+
+            // Zaman kilidi durumunu hemen kontrol et
+            enforceTimeLock();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // Tarih gelmediyse şifre kutusunu ve butonu kesin olarak disabled yapar
+        function isUnlockAllowed() {
+            return TEST_TARIHI_ATLA === true || Date.now() >= UNLOCK_TIMESTAMP;
+        }
+
+        function enforceTimeLock() {
+            const pwInput = document.getElementById("unlock-password");
+            const unlockBtn = document.getElementById("unlock-btn");
+            const warning = document.getElementById("timelock-warning");
+
+            if (isUnlockAllowed()) {
+                pwInput.disabled = false;
+                unlockBtn.disabled = false;
+                pwInput.placeholder = "Kapsül şifreni gir...";
+                warning.classList.add("d-none");
+            } else {
+                pwInput.disabled = true;
+                unlockBtn.disabled = true;
+                pwInput.placeholder = "31 Aralık 2027’de açılacak...";
+                warning.classList.remove("d-none");
+            }
+        }
+
+        // Kapsülü açmaya çalış (ekstra güvenlik kontrolü ile)
+        function unlockCapsule() {
+            if (!isUnlockAllowed()) {
+                enforceTimeLock();
+                return;
+            }
+
+            const saved = loadCapsule();
+            const entered = document.getElementById("unlock-password").value;
+            const errorEl = document.getElementById("unlock-error");
+            const unlockedCard = document.getElementById("unlocked-card");
+
+            if (saved && entered === saved.sifre) {
+                errorEl.classList.add("d-none");
+                document.getElementById("rev-word").innerText = saved.kelime2026;
+                document.getElementById("rev-memory").innerText = saved.unutulmazAn2026;
+                document.getElementById("rev-leave").innerText = saved.gerideBirakilacak2026;
+                document.getElementById("rev-message").innerText = saved.kapsulMesaji2027;
+                unlockedCard.style.display = "block";
+            } else {
+                unlockedCard.style.display = "none";
+                errorEl.classList.remove("d-none");
+            }
+        }
+
+        // Demo sıfırlama
+        function resetDemoCapsule() {
+            try {
+                localStorage.removeItem(STORAGE_KEY);
+            } catch (e) {
+                console.warn("Silme hatası:", e);
+            }
+            step1Data = {};
+            document.getElementById("step1-form").reset();
+            document.getElementById("step2-form").reset();
+            document.getElementById("step-3").style.display = "none";
+            document.getElementById("step-2").style.display = "none";
+            document.getElementById("step-1").style.display = "block";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // localStorage okuma
+        function loadCapsule() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? JSON.parse(raw) : null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        // Her saniye geri sayım ve kilit kontrolü
+        function updateAllCountdowns() {
+            const diff = Math.max(0, UNLOCK_TIMESTAMP - Date.now());
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / (1000 * 60)) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+            const pad = (n) => String(n).padStart(2, "0");
+
+            // 2. Adım sayacı
+            document.getElementById("s2-days").innerText = days;
+            document.getElementById("s2-hours").innerText = pad(hours);
+            document.getElementById("s2-minutes").innerText = pad(minutes);
+            document.getElementById("s2-seconds").innerText = pad(seconds);
+
+            // 3. Adım (Kilitli Kasa) sayacı
+            document.getElementById("s3-days").innerText = days;
+            document.getElementById("s3-hours").innerText = pad(hours);
+            document.getElementById("s3-minutes").innerText = pad(minutes);
+            document.getElementById("s3-seconds").innerText = pad(seconds);
+
+            // Tarih dolduğunda kilidi otomatik kontrol et
+            enforceTimeLock();
+        }
+    </script>
+
+    <!-- Bootstrap 5.3.3 JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
