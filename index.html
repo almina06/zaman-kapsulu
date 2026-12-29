@@ -172,6 +172,95 @@
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
+		/* === GERÇEKÇİ BALMUMU MÜHÜR ANİMASYONU === */
+.seal-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 24px auto 12px;
+}
+
+.wax-envelope {
+    position: relative;
+    width: 220px;
+    height: 145px;
+    background: linear-gradient(145deg, #f8f5ef 0%, #ebe3d5 100%);
+    border-radius: 10px;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.14);
+    border: 1px solid rgba(139, 115, 85, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+}
+
+.wax-envelope::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom right, transparent 49.5%, rgba(160, 140, 115, 0.22) 50%, transparent 50.5%),
+                linear-gradient(to top right, transparent 49.5%, rgba(160, 140, 115, 0.22) 50%, transparent 50.5%);
+    border-radius: 10px;
+    pointer-events: none;
+}
+
+.wax-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 110px solid transparent;
+    border-right: 110px solid transparent;
+    border-top: 82px solid #e4dac9;
+    transform-origin: top center;
+    transform: rotateX(180deg);
+    filter: drop-shadow(0 3px 4px rgba(0,0,0,0.08));
+    z-index: 2;
+    animation: closeFlap 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.wax-seal-btn {
+    position: relative;
+    z-index: 5;
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    transform: translateY(-60px) scale(1.6);
+    opacity: 0;
+    filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.35));
+    animation: stampDrop 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.75s forwards;
+}
+
+.wax-seal-btn svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+@keyframes closeFlap {
+    0% { transform: rotateX(180deg); }
+    100% { transform: rotateX(0deg); }
+}
+
+@keyframes stampDrop {
+    0% {
+        opacity: 0;
+        transform: translateY(-55px) scale(1.7);
+    }
+    65% {
+        opacity: 1;
+        transform: translateY(10px) scale(0.95);
+    }
+    82% {
+        transform: translateY(6px) scale(1.04);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(8px) scale(1);
+    }
+}
     </style>
 </head>
 <body class="py-4 py-md-5">
@@ -337,6 +426,38 @@
             <span class="corner-sticker sticker-tr" aria-hidden="true">✨</span>
             <span class="corner-sticker sticker-bl" aria-hidden="true">🎄</span>
             <span class="corner-sticker sticker-br" aria-hidden="true">❄️</span>
+			<!-- Gerçekçi Balmumu Mühür Animasyonu -->
+<div class="seal-stage" id="wax-seal-stage">
+    <div class="wax-envelope">
+        <div class="wax-flap"></div>
+        <div class="wax-seal-btn" aria-label="2027 Balmumu Mühür">
+            <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <radialGradient id="waxGrad" cx="38%" cy="32%" r="68%">
+                        <stop offset="0%" stop-color="#a82c2c"/>
+                        <stop offset="55%" stop-color="#7a1515"/>
+                        <stop offset="100%" stop-color="#450909"/>
+                    </radialGradient>
+                    <radialGradient id="innerRim" cx="50%" cy="50%" r="50%">
+                        <stop offset="70%" stop-color="#5a0d0d"/>
+                        <stop offset="92%" stop-color="#380606"/>
+                        <stop offset="100%" stop-color="#8c2020"/>
+                    </radialGradient>
+                </defs>
+                <!-- Organik erimiş balmumu kenarları -->
+                <path d="M60,6 C72,4 85,9 94,17 C103,26 112,37 113,50 C115,63 111,76 105,88 C99,99 88,108 75,112 C62,116 48,115 36,109 C24,104 14,94 9,81 C4,69 5,55 9,42 C13,29 22,19 34,12 C42,8 51,7 60,6 Z" fill="url(#waxGrad)"/>
+                <!-- İç çukur baskı halkası -->
+                <circle cx="60" cy="60" r="42" fill="url(#innerRim)" stroke="#b33939" stroke-width="1.5" stroke-opacity="0.5"/>
+                <circle cx="60" cy="60" r="37" fill="none" stroke="#d4af37" stroke-width="1" stroke-dasharray="2.5 3.5" stroke-opacity="0.75"/>
+                <!-- 8 köşeli kutup yıldızı -->
+                <path d="M60,29 L63.2,41.8 L76,45 L63.2,48.2 L60,61 L56.8,48.2 L44,45 L56.8,41.8 Z" fill="#d4af37" opacity="0.92"/>
+                <circle cx="60" cy="45" r="2.2" fill="#f7e7a9"/>
+                <!-- 2027 kabartması -->
+                <text x="60" y="79" text-anchor="middle" fill="#e6c86a" font-family="Georgia, serif" font-weight="bold" font-size="14" letter-spacing="2.5">2027</text>
+            </svg>
+        </div>
+    </div>
+</div>
 
             <!-- Mühürlü Rozet -->
             <div class="mb-3">
