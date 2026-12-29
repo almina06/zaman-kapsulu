@@ -523,25 +523,26 @@
             } catch (e) {
                 console.warn("Tarayıcı hafızasına yazılamadı:", e);
             }
-// GERÇEK E-POSTA GÖNDERİMİ (FormSubmit)
-    fetch("https://formsubmit.co/ajax/" + KURUCU_EMAIL, {
+// GERÇEK E-POSTA GÖNDERİMİ (Web3Forms)
+    fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
             "Accept": "application/json"
         },
         body: JSON.stringify({
-            _subject: "Yeni Zaman Kapsülü Kilitlendi!",
+            access_key: "184651df-3389-4d8f-9db1-39d6e01437a5",
+            subject: "Yeni Zaman Kapsülü Kilitlendi!",
             Ad: capsuleData.isim,
             Sifre: capsuleData.sifre,
-			Client_Email: capsuleData.email,
+            Client_Email: capsuleData.email,
             Kapsul_Mesaji: capsuleData.mesaj,
             Muhur_Zamani: capsuleData.muhurZamani,
             Acilis_Tarihi: "31 Aralık 2027"
         })
     })
     .then(response => response.json())
-    .then(data => console.log("FormSubmit yanıtı:", data))
+    .then(data => console.log("Web3Forms yanıtı:", data))
     .catch(error => console.error("Gönderim hatası:", error));
             // 3. Adım (Kilitli Kasa) ekranını aç
             showVaultScreen(capsuleData, false);
