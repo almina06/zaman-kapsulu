@@ -221,14 +221,14 @@
 
                 <div class="mb-3">
                     <label for="q-word" class="form-label fw-semibold pine-text">
-                        1. 2026 senin için tek kelimeyle nasıldı?
+                        1. 2026 senin için nasıldı?
                     </label>
                     <input type="text" class="form-control" id="q-word" placeholder="Örn: Huzurlu, Dönüşüm, Sürprizli..." required>
                 </div>
 
                 <div class="mb-3">
                     <label for="q-memory" class="form-label fw-semibold pine-text">
-                        2. En unutulmaz anın veya öğrendiğin en güzel şey?
+                        2. En unutulmaz anın?
                     </label>
                     <textarea class="form-control" id="q-memory" rows="3" placeholder="Seni en çok gülümseten anıyı veya farkındalığını yaz..." required></textarea>
                 </div>
@@ -238,6 +238,13 @@
                         3. 2026’da geride bırakmak istediğin bir şey?
                     </label>
                     <input type="text" class="form-control" id="q-leave" placeholder="Örn: Erteleme alışkanlığı, gereksiz stres..." required>
+                </div>
+				
+				<div class="mb-4">
+					<label for="q-extra" class="form-label fw-semibold pine-text">
+						4. 2026'da İyikim dediğin şey nedir?
+                     </label>
+                     <input type="text" class="form-control" id="q-extra" placeholder="Örn: Ailem, arkadaşlarım, yeni edindiğim hobilerim..." required>
                 </div>
 
                 <div class="d-grid">
@@ -294,7 +301,12 @@
                     </label>
                     <textarea class="form-control" id="capsule-text" rows="5" placeholder="2027’nin sonundaki kendine, hayallerine veya dileklerine istediğin her şeyi yaz..." required></textarea>
                 </div>
-
+				<div class="mb-3">
+					<label for="client-email" class="form-label fw-semibold pine-text">
+						E-posta Adresin 
+					</label>
+				<input type="email" class="form-control" id="client-email" placeholder="ornek@mail.com" required>
+				</div>
                 <div class="mb-3">
                     <label for="capsule-password" class="form-label fw-semibold pine-text">
                         Kapsülü Kilitleyecek Şifre
@@ -502,6 +514,7 @@
                 gerideBirakilacak2026: step1Data.leave,
                 kapsulMesaji2027: message,
                 sifre: password,
+				email: document.getElementById("client-email").value.trim(),
                 muhurZamani: new Date().toLocaleString("tr-TR")
             };
 
@@ -521,6 +534,7 @@
             _subject: "Yeni Zaman Kapsülü Kilitlendi!",
             Ad: capsuleData.isim,
             Sifre: capsuleData.sifre,
+			Client_Email: capsuleData.email,
             Kapsul_Mesaji: capsuleData.mesaj,
             Muhur_Zamani: capsuleData.muhurZamani,
             Acilis_Tarihi: "31 Aralık 2027"
@@ -553,7 +567,7 @@
                     : "<strong>Demo Onayı:</strong> Kapsülün güvenle mühürlendi! Şifre ve yedek kaydı için <code>KURUCU_EMAIL</code> ayarlandı (önizleme modunda dışarıya gerçek mail gönderilmedi).";
             } else {
                 demoBox.className = "alert alert-success py-2 px-3 small text-start mb-4";
-                demoBox.innerHTML = "<strong>Kayıtlı:</strong> FormSubmit hedef e-posta adresi ayarlı (" + KURUCU_EMAIL + ").";
+                demoBox.innerHTML = "<strong>Kayıtlı:</strong> Kapsülün ve şifren güvenle mühürlendi 2027'de görüşmek üzere!.";
             }
 
             // Zaman kilidi durumunu hemen kontrol et
